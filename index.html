@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grand Line Tickets — Events & Concerts</title>
+  <style>
+    :root{--accent:#222dc6;--muted:#666}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:#111}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid #eee}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#06b);}    
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none}
+    nav a.active{color:var(--accent);font-weight:600}
+    main{padding:24px;max-width:1100px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{border:1px solid #eee;border-radius:12px;padding:14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .card h3{margin:8px 0}
+    .price{font-weight:700;color:var(--accent)}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .mini{padding:6px 10px;font-size:14px}
+    .cart-bubble{background:#ff3b30;color:#fff;padding:4px 8px;border-radius:999px;margin-left:8px}
+    footer{padding:18px 24px;border-top:1px solid #eee;text-align:center;color:var(--muted);margin-top:40px}
+    /* Cart drawer */
+    .drawer{position:fixed;right:16px;bottom:16px;width:320px;max-height:70vh;overflow:auto;border-radius:12px;background:#fff;border:1px solid #eee;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+    .hidden{display:none}
+    label{display:block;margin-top:8px}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:8px}
+    .about{line-height:1.6}
+    pre{background:#f6f8fa;padding:10px;border-radius:8px;overflow:auto}
+    @media(max-width:640px){.drawer{right:8px;left:8px;width:unset}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="C:\Users\MUNENE\Desktop\e-commerce(online ticket booking service)\Gland line logo.jpg" alt="Grand Line Logo" width="44" height="44"></div>
+      <div class="mark" aria-hidden></div>
+      <div>
+        <div style="font-weight:700">Grand Line</div>
+        <div style="font-size:12px;color:var(--muted)">Events & Concerts — Book instantly</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home" class="active" data-view="home">Home</a>
+      <a href="#events" data-view="events">Events</a>
+      <a href="#about" data-view="about">About / Analysis</a>
+      <a href="#checkout" data-view="checkout">Checkout</a>
+      <button id="viewCart" class="mini">Cart <span id="cartCount" class="cart-bubble">0</span></button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="home-view" class="view">
+      <h1>Welcome to PulseTickets</h1>
+      <p style="color:var(--muted)">Find concerts, theatre and events near you. Secure checkout, mobile tickets and instant confirmation.</p>
+
+      <h2 style="margin-top:28px">Featured Events</h2>
+      <div class="grid" id="eventsGrid">
+        <!-- Event cards inserted by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT / ANALYSIS -->
+    <section id="about-view" class="view hidden">
+      <h1>Design & Analysis — E-Commerce Ticket Booking</h1>
+      <div class="about">
+        <h3>1. Business Selection</h3>
+        <p><strong>Service:</strong> Online Ticket Booking System for Events and Concerts (PulseTickets — hypothetical)</p>
+        <p><strong>Primary users:</strong> Event organizers (promoters, venues) and consumers (attendees).</p>
+
+        <h3>2. E‑commerce Model</h3>
+        <p>The platform primarily operates a <strong>B2C (Business-to-Consumer)</strong> model: event organizers (businesses) list events, and consumers buy tickets online. Secondary flows include <strong>B2B</strong> interactions (venues, promoters and corporate bookings) and limited <strong>C2C</strong> for resales if a ticket-exchange feature is later added. B2C is most suitable because the core transaction is a business (organizer) selling discrete services (tickets) directly to individual consumers.</p>
+
+        <h3>3. Website Structure</h3>
+        <ul>
+          <li><strong>Homepage:</strong> branding, featured events, search and filters.</li>
+          <li><strong>Events / Listing page:</strong> cards with date, time, venue, price, seat categories and "Add to cart".</li>
+          <li><strong>Shopping cart / Order form:</strong> summarizes tickets, applies promo codes, selects delivery type (mobile e-ticket / physical).</li>
+          <li><strong>Checkout:</strong> captures attendee details and payment method; shows order summary and terms.</li>
+        </ul>
+
+        <h3>4. Security, Payment & Legal Considerations</h3>
+        <h4>Security Features</h4>
+        <ol>
+          <li><strong>TLS/SSL everywhere:</strong> HTTPS for all pages (certificate from a trusted CA) to protect data-in-transit.</li>
+          <li><strong>Authentication & session security:</strong> Strong password policy, optional 2FA, secure session cookies (HttpOnly, Secure, SameSite) and rate-limiting to defend against brute force.</li>
+          <li><strong>Data encryption & PCI scope reduction:</strong> Do not store raw card data. Use tokenization via a PCI-compliant payment gateway. Encrypt sensitive PII at rest (e.g., AES-256).</li>
+        </ol>
+
+        <h4>Payment Methods</h4>
+        <p>Offer region-appropriate and global options:</p>
+        <ul>
+          <li><strong>M-Pesa / Mobile Money:</strong> Popular in Kenya and East Africa — fast and familiar for consumers.</li>
+          <li><strong>Card payments (Visa/Mastercard):</strong> Via a PCI-compliant gateway (Stripe, PayPal Payments, or local gateways).</li>
+          <li><strong>PayPal:</strong> For international buyers and buyers who prefer wallet payments.</li>
+        </ul>
+
+        <h4>Legal & Ethical Issues</h4>
+        <ol>
+          <li><strong>Data protection:</strong> Comply with applicable laws (e.g., GDPR if serving EU customers). Publish a clear privacy policy describing data use, retention, and user rights.</li>
+          <li><strong>Refund & cancellation policy:</strong> Define conditions for refunds (event cancellation, rescheduling). Include transparent fees and dispute resolution process.</li>
+        </ol>
+
+        <h3>5. Operational Notes & Scalability</h3>
+        <p>Use a microservice-friendly architecture for ticket inventory, order processing, notifications and payments. Implement optimistic locking or seat-hold mechanisms to avoid overselling for limited-seat events. Use CDN for static assets and horizontal scaling for peak demand (popular events).</p>
+
+        <h3>6. Accessibility & UX</h3>
+        <p>Ensure keyboard navigability, semantic markup for screen readers, readable contrasts and mobile-first design since many users will buy on phones.</p>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout-view" class="view hidden">
+      <h1>Checkout</h1>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div class="card">
+          <h3>Attendee details</h3>
+          <label>Full name<input id="fullName" placeholder="Ken Fox"/></label>
+          <label>Email address<input id="email" placeholder="ken@example.com"/></label>
+          <label>Phone (for mobile ticket)<input id="phone" placeholder="+2547..."/></label>
+          <h3 style="margin-top:12px">Payment method</h3>
+          <label><input type="radio" name="pay" value="mpesa" checked/> M-Pesa</label>
+          <label><input type="radio" name="pay" value="card"/> Credit / Debit Card (mock)</label>
+          <label><input type="radio" name="pay" value="paypal"/> PayPal</label>
+
+          <p style="color:var(--muted);font-size:13px;margin-top:10px">Note: This is a mock checkout — real integration requires a payment gateway and PCI compliance.</p>
+
+          <button id="placeOrder" style="margin-top:12px">Place order (mock)</button>
+        </div>
+
+        <div class="card">
+          <h3>Order summary</h3>
+          <div id="summaryList"></div>
+          <div style="margin-top:12px;font-weight:700">Total: <span id="summaryTotal">$0.00</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="cartDrawer" class="drawer hidden" aria-hidden>
+    <h3>Your cart</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+      <div><strong>Total:</strong> <span id="drawerTotal">$0.00</span></div>
+      <div>
+        <button id="gotoCheckout" class="mini">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © Gland Line Tickets
+  </footer>
+
+  <script>
+    // Sample event data
+    const events = [
+      {id:1,title:'Sauti Sol Live',date:'2025-12-12',venue:'Nairobi Arboretum',price:40,category:'Concert'},
+      {id:2,title:'Tech Beats Festival',date:'2025-11-20',venue:'KICC Grounds',price:25,category:'Festival'},
+      {id:3,title:'Standup Night w/ Local Comedians',date:'2025-10-15',venue:'Alliance Francaise',price:12,category:'Comedy'},
+      {id:4,title:'Classical Evening — Philharmonic',date:'2025-12-01',venue:'National Theatre',price:30,category:'Classical'}
+    ];
+
+    const cartKey = 'gland line_cart_v1';
+    function loadCart(){try{return JSON.parse(localStorage.getItem(cartKey))||[];}catch(e){return []}}
+    function saveCart(c){localStorage.setItem(cartKey,JSON.stringify(c))}
+
+    // Render event cards
+    const grid = document.getElementById('eventsGrid');
+    function renderEvents(){grid.innerHTML='';
+      events.forEach(e=>{
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><small style='color:var(--muted)'>${e.date} • ${e.venue}</small><h3>${e.title}</h3><div style='color:var(--muted)'>${e.category}</div></div><div style='text-align:right'><div class='price'>$${e.price.toFixed(2)}</div><div style='margin-top:8px'><button data-id='${e.id}' class='addBtn mini'>Add to cart</button></div></div></div>`;
+        grid.appendChild(card);
+      })
+    }
+
+    renderEvents();
+
+    // Cart operations
+    function updateCartCount(){const c=loadCart();document.getElementById('cartCount').textContent=c.reduce((s,i)=>s+i.qty,0)}
+    function updateDrawer(){const items=loadCart();const container=document.getElementById('cartItems');container.innerHTML='';let total=0;items.forEach(it=>{
+      const ev = events.find(x=>x.id===it.eventId);
+      const row=document.createElement('div');row.style.marginBottom='8px';
+      row.innerHTML=`<div style='display:flex;justify-content:space-between;align-items:center'><div><strong>${ev.title}</strong><div style='color:var(--muted);font-size:13px'>${it.qty} x $${ev.price.toFixed(2)}</div></div><div><button data-id='${it.eventId}' class='dec mini'>-</button><button data-id='${it.eventId}' class='inc mini' style='margin-left:6px'>+</button></div></div>`;
+      container.appendChild(row); total += ev.price*it.qty;
+    })
+    document.getElementById('drawerTotal').textContent = '$'+total.toFixed(2);
+    document.getElementById('summaryTotal').textContent = '$'+total.toFixed(2);
+    const summaryList = document.getElementById('summaryList'); summaryList.innerHTML=''; items.forEach(it=>{const ev = events.find(x=>x.id===it.eventId);const div=document.createElement('div');div.textContent = `${it.qty} x ${ev.title} — $${(ev.price*it.qty).toFixed(2)}`;summaryList.appendChild(div)})
+    }
+
+    function addToCart(eventId,qty=1){const cart=loadCart();const idx=cart.findIndex(i=>i.eventId===eventId);if(idx>=0){cart[idx].qty += qty}else{cart.push({eventId,qty})}saveCart(cart);updateCartCount();updateDrawer()}
+    function changeQty(eventId,delta){const cart=loadCart();const idx=cart.findIndex(i=>i.eventId===eventId);if(idx<0) return;cart[idx].qty += delta; if(cart[idx].qty<=0) cart.splice(idx,1); saveCart(cart); updateCartCount(); updateDrawer();}
+
+    document.body.addEventListener('click',e=>{
+      if(e.target.matches('.addBtn')){const id=Number(e.target.dataset.id);addToCart(id);document.getElementById('cartDrawer').classList.remove('hidden')}
+      if(e.target.matches('#viewCart')){document.getElementById('cartDrawer').classList.toggle('hidden')}
+      if(e.target.matches('.inc')){changeQty(Number(e.target.dataset.id),1)}
+      if(e.target.matches('.dec')){changeQty(Number(e.target.dataset.id),-1)}
+      if(e.target.matches('#gotoCheckout')){showView('checkout')}
+    })
+
+    // Navigation
+    function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById(name+'-view').classList.remove('hidden');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));document.querySelector(`nav a[data-view='${name}']`)?.classList.add('active')}
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const v=a.dataset.view;showView(v)}))
+
+    // Place Order mock
+    document.getElementById('placeOrder').addEventListener('click',()=>{
+      const cart = loadCart(); if(cart.length===0){alert('Cart empty — add tickets first'); return}
+      const name = document.getElementById('fullName').value || 'Attendee';
+      const email = document.getElementById('email').value || 'no-reply@example.com';
+      // Mock processing: save order to localStorage orders list
+      const orders = JSON.parse(localStorage.getItem('pulse_orders')||'[]');
+      const order = {id:'ORD'+Date.now(),name,email,items:cart,total:document.getElementById('summaryTotal').textContent,ts:new Date().toISOString()};
+      orders.push(order); localStorage.setItem('pulse_orders',JSON.stringify(orders));
+      // clear cart
+      localStorage.removeItem(cartKey); updateCartCount(); updateDrawer(); alert('Order placed (mock): '+order.id+' — confirmation sent to '+email);
+      showView('home');
+    })
+
+    // initial state
+    updateCartCount(); updateDrawer();
+  </script>
+</body>
+</html>
